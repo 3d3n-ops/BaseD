@@ -1,0 +1,153 @@
+name: Automated Release
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'jest.config.js'
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: 'Release type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        token: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Configure Git
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        
+    - name: Run tests
+      run: npm test
+      
+    - name: Build package
+      run: npm run build
+      
+    - name: Generate changelog
+      id: changelog
+      run: |
+        # Get the latest tag
+        LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+        
+        if [ -z "$LATEST_TAG" ]; then
+          echo "changelog=Initial release" >> $GITHUB_OUTPUT
+        else
+          # Generate changelog from commits since last tag
+          CHANGELOG=$(git log --pretty=format:"- %s" ${LATEST_TAG}..HEAD)
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGELOG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        fi
+        
+    - name: Bump version
+      id: version
+      run: |
+        # Determine release type
+        if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          RELEASE_TYPE="${{ github.event.inputs.release_type }}"
+        else
+          # Auto-detect release type based on commit messages
+          COMMITS=$(git log --pretty=format:"%s" ${LATEST_TAG}..HEAD 2>/dev/null || git log --pretty=format:"%s" HEAD~10..HEAD)
+          
+          if echo "$COMMITS" | grep -qE "^(feat|feature):"; then
+            RELEASE_TYPE="minor"
+          elif echo "$COMMITS" | grep -qE "^(fix|bugfix):"; then
+            RELEASE_TYPE="patch"
+          elif echo "$COMMITS" | grep -qE "^(breaking|BREAKING):"; then
+            RELEASE_TYPE="major"
+          else
+            RELEASE_TYPE="patch"
+          fi
+        fi
+        
+        echo "release_type=$RELEASE_TYPE" >> $GITHUB_OUTPUT
+        
+        # Bump version
+        NEW_VERSION=$(npm version $RELEASE_TYPE --no-git-tag-version)
+        echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
+        
+    - name: Update changelog
+      run: |
+        # Create or update CHANGELOG.md
+        if [ ! -f CHANGELOG.md ]; then
+          echo "# Changelog" > CHANGELOG.md
+          echo "" >> CHANGELOG.md
+        fi
+        
+        # Add new version entry
+        TEMP_FILE=$(mktemp)
+        echo "# Changelog" > $TEMP_FILE
+        echo "" >> $TEMP_FILE
+        echo "## [${{ steps.version.outputs.new_version }}] - $(date +%Y-%m-%d)" >> $TEMP_FILE
+        echo "" >> $TEMP_FILE
+        echo "${{ steps.changelog.outputs.changelog }}" >> $TEMP_FILE
+        echo "" >> $TEMP_FILE
+        
+        # Append existing changelog (skip first two lines)
+        tail -n +3 CHANGELOG.md >> $TEMP_FILE
+        mv $TEMP_FILE CHANGELOG.md
+        
+    - name: Commit changes
+      run: |
+        git add package.json package-lock.json CHANGELOG.md
+        git commit -m "chore: release ${{ steps.version.outputs.new_version }}"
+        
+    - name: Create tag
+      run: |
+        git tag -a "${{ steps.version.outputs.new_version }}" -m "Release ${{ steps.version.outputs.new_version }}"
+        
+    - name: Push changes
+      run: |
+        git push origin main
+        git push origin "${{ steps.version.outputs.new_version }}"
+        
+    - name: Create GitHub Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ steps.version.outputs.new_version }}
+        release_name: Release ${{ steps.version.outputs.new_version }}
+        body: |
+          ## Changes in this release
+          
+          ${{ steps.changelog.outputs.changelog }}
+          
+          ## Installation
+          
+          ```bash
+          npm install based-db@${{ steps.version.outputs.new_version }}
+          ```
+        draft: false
+        prerelease: false
