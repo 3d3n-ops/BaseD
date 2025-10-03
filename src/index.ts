@@ -1,9 +1,9 @@
 /**
- * BaseD - A modern TypeScript wrapper for IndexedDB
+ * BasedDB - A modern TypeScript wrapper for IndexedDB
  * Provides a clean, type-safe API for client-side database operations
  */
 
-export interface BaseDConfig {
+export interface BasedDBConfig {
   name: string;
   version?: number;
   stores?: StoreConfig[];
@@ -31,27 +31,27 @@ export interface QueryOptions {
   offset?: number;
 }
 
-export interface BaseDEvents {
+export interface BasedDBEvents {
   'opened': () => void;
   'closed': () => void;
   'error': (error: Error) => void;
   'upgradeneeded': (event: IDBVersionChangeEvent) => void;
 }
 
-export type EventListener<T extends keyof BaseDEvents> = BaseDEvents[T];
+export type EventListener<T extends keyof BasedDBEvents> = BasedDBEvents[T];
 
 /**
- * BaseD - Enhanced IndexedDB wrapper with TypeScript support
+ * BasedDB - Enhanced IndexedDB wrapper with TypeScript support
  */
-export class BaseD {
+export class BasedDB {
   private dbName: string;
   private version: number;
   private db: IDBDatabase | null = null;
   private isConnected = false;
-  private eventListeners = new Map<keyof BaseDEvents, Set<EventListener<any>>>();
+  private eventListeners = new Map<keyof BasedDBEvents, Set<EventListener<any>>>();
   private storeConfigs = new Map<string, StoreConfig>();
 
-  constructor(config: BaseDConfig) {
+  constructor(config: BasedDBConfig) {
     this.dbName = config.name;
     this.version = config.version ?? 1;
     
@@ -406,18 +406,18 @@ export class BaseD {
   /**
    * Event listener management
    */
-  on<T extends keyof BaseDEvents>(event: T, listener: EventListener<T>): void {
+  on<T extends keyof BasedDBEvents>(event: T, listener: EventListener<T>): void {
     if (!this.eventListeners.has(event)) {
       this.eventListeners.set(event, new Set());
     }
     this.eventListeners.get(event)!.add(listener);
   }
 
-  off<T extends keyof BaseDEvents>(event: T, listener: EventListener<T>): void {
+  off<T extends keyof BasedDBEvents>(event: T, listener: EventListener<T>): void {
     this.eventListeners.get(event)?.delete(listener);
   }
 
-  private emit<T extends keyof BaseDEvents>(event: T, ...args: Parameters<BaseDEvents[T]>): void {
+  private emit<T extends keyof BasedDBEvents>(event: T, ...args: Parameters<BasedDBEvents[T]>): void {
     this.eventListeners.get(event)?.forEach(listener => {
       try {
         (listener as any)(...args);
@@ -463,3 +463,6 @@ export class BaseD {
     });
   }
 }
+
+// Backward compatibility export
+export { BasedDB as BaseD, BasedDBConfig as BaseDConfig, BasedDBEvents as BaseDEvents };

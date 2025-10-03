@@ -1,4 +1,4 @@
-# BaseD
+# BasedDB
 
 A modern, type-safe TypeScript wrapper for IndexedDB that provides a clean and intuitive API for client-side database operations.
 
@@ -16,16 +16,24 @@ A modern, type-safe TypeScript wrapper for IndexedDB that provides a clean and i
 ## Installation
 
 ```bash
-npm install based
+npm install based-db
+```
+
+## Backward Compatibility
+
+For existing users, the old `BaseD` class and `BaseDConfig` interface are still available as exports for backward compatibility:
+
+```typescript
+import { BaseD, BaseDConfig } from 'based-db';
 ```
 
 ## Quick Start
 
 ```typescript
-import { BaseD, BaseDConfig } from 'based';
+import { BasedDB, BasedDBConfig } from 'based-db';
 
 // Configure your database
-const config: BaseDConfig = {
+const config: BasedDBConfig = {
   name: 'MyAppDB',
   version: 1,
   stores: [
@@ -42,7 +50,7 @@ const config: BaseDConfig = {
 };
 
 // Create and use the database
-const db = new BaseD(config);
+const db = new BasedDB(config);
 
 // Open the database
 await db.open();
@@ -66,13 +74,13 @@ await db.close();
 ### Constructor
 
 ```typescript
-new BaseD(config: BaseDConfig)
+new BasedDB(config: BasedDBConfig)
 ```
 
-#### BaseDConfig
+#### BasedDBConfig
 
 ```typescript
-interface BaseDConfig {
+interface BasedDBConfig {
   name: string;           // Database name
   version?: number;       // Database version (default: 1)
   stores?: StoreConfig[]; // Store configurations
@@ -183,7 +191,7 @@ await db.createIndex('users', 'email', 'email', { unique: true });
 
 ### Event System
 
-BaseD provides an event system for monitoring database operations:
+BasedDB provides an event system for monitoring database operations:
 
 ```typescript
 // Listen to events

@@ -1,14 +1,14 @@
 /**
- * BaseD Usage Examples
- * This file demonstrates how to use the BaseD framework
+ * BasedDB Usage Examples
+ * This file demonstrates how to use the BasedDB framework
  */
 
-import { BaseD, BaseDConfig, StoreConfig } from './src/index';
+import { BasedDB, BasedDBConfig, StoreConfig } from './src/index';
 
 // Example 1: Basic setup and usage
 async function basicExample() {
   // Configure the database
-  const config: BaseDConfig = {
+  const config: BasedDBConfig = {
     name: 'MyAppDB',
     version: 1,
     stores: [
@@ -34,7 +34,7 @@ async function basicExample() {
   };
 
   // Create database instance
-  const db = new BaseD(config);
+  const db = new BasedDB(config);
 
   // Set up event listeners
   db.on('opened', () => console.log('Database opened'));
@@ -106,7 +106,7 @@ async function basicExample() {
 
 // Example 2: Advanced querying
 async function advancedQueryExample() {
-  const db = new BaseD({
+  const db = new BasedDB({
     name: 'QueryDB',
     version: 1,
     stores: [
@@ -163,7 +163,7 @@ async function advancedQueryExample() {
 
 // Example 3: Error handling and connection management
 async function errorHandlingExample() {
-  const db = new BaseD({
+  const db = new BasedDB({
     name: 'ErrorDB',
     version: 1,
     stores: [
@@ -213,12 +213,12 @@ async function errorHandlingExample() {
 if (typeof window !== 'undefined') {
   // Browser environment
   document.addEventListener('DOMContentLoaded', async () => {
-    console.log('Running BaseD examples...');
+    console.log('Running BasedDB examples...');
     await basicExample();
     await advancedQueryExample();
     await errorHandlingExample();
   });
 } else {
   // Node.js environment (for testing)
-  console.log('BaseD examples would run here in a browser environment');
+  console.log('BasedDB examples would run here in a browser environment');
 }

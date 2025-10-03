@@ -1,5 +1,5 @@
 {
-  "name": "based",
+  "name": "based-db",
   "version": "1.0.0",
   "description": "A modern TypeScript wrapper for IndexedDB with enhanced features",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
     "storage",
     "wrapper"
   ],
-  "author": "Your Name",
+  "author": "Eden <edens.etuk@gmail.com>",
   "license": "MIT",
   "devDependencies": {
     "@types/jest": "^29.0.0",
@@ -38,6 +38,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/based.git"
+    "url": "git+https://github.com/3d3n-ops/based-db"
+  },
+  "homepage": "https://github.com/3d3n-ops/based-db/blob/main/README.md",
+  "bugs": {
+    "url": "https://github.com/3d3n-ops/based-db/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   }
 }
