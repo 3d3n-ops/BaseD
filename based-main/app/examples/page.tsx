@@ -162,7 +162,7 @@ export default function Examples() {
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h3 className="text-lg font-semibold text-black mb-3">Contributing</h3>
               <p className="text-gray-700 mb-4">
-                Want to add your own example? We'd love to see what you're building!
+                Want to add your own example? We&apos;d love to see what you&apos;re building!
               </p>
               <a
                 href="https://github.com/3d3n-ops/based-db/blob/main/CONTRIBUTING.md"

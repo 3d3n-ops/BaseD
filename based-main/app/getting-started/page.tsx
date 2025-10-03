@@ -42,7 +42,7 @@ export default function GettingStarted() {
             <div>pnpm add based-db</div>
           </div>
           <p className="text-gray-700">
-            BasedDB is a TypeScript-first library, so you'll get full type safety out of the box.
+            BasedDB is a TypeScript-first library, so you&apos;ll get full type safety out of the box.
           </p>
         </section>
 
@@ -53,17 +53,17 @@ export default function GettingStarted() {
             Start by configuring your database with stores and indexes:
           </p>
           <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-            <div className="text-blue-400">import</div> <span className="text-yellow-400">{'{'}</span> BasedDB, BasedDBConfig <span className="text-yellow-400">{'}'}</span> <div className="text-blue-400">from</div> <span className="text-green-400">'based-db'</span>;<br/><br/>
+            <div className="text-blue-400">import</div> <span className="text-yellow-400">{'{'}</span> BasedDB, BasedDBConfig <span className="text-yellow-400">{'}'}</span> <div className="text-blue-400">from</div> <span className="text-green-400">&apos;based-db&apos;</span>;<br/><br/>
             <div className="text-blue-400">const</div> config: BasedDBConfig = <span className="text-yellow-400">{'{'}</span><br/>
-            &nbsp;&nbsp;name: <span className="text-green-400">'MyAppDB'</span>,<br/>
+            &nbsp;&nbsp;name: <span className="text-green-400">&apos;MyAppDB&apos;</span>,<br/>
             &nbsp;&nbsp;version: <span className="text-orange-400">1</span>,<br/>
             &nbsp;&nbsp;stores: [<span className="text-yellow-400">{'{'}</span><br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;name: <span className="text-green-400">'users'</span>,<br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;keyPath: <span className="text-green-400">'id'</span>,<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;name: <span className="text-green-400">&apos;users&apos;</span>,<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;keyPath: <span className="text-green-400">&apos;id&apos;</span>,<br/>
             &nbsp;&nbsp;&nbsp;&nbsp;autoIncrement: <span className="text-orange-400">true</span>,<br/>
             &nbsp;&nbsp;&nbsp;&nbsp;indexes: [<span className="text-yellow-400">{'{'}</span><br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: <span className="text-green-400">'email'</span>,<br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;keyPath: <span className="text-green-400">'email'</span>,<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: <span className="text-green-400">&apos;email&apos;</span>,<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;keyPath: <span className="text-green-400">&apos;email&apos;</span>,<br/>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unique: <span className="text-orange-400">true</span><br/>
             &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-yellow-400">{'}'}</span>]<br/>
             &nbsp;&nbsp;<span className="text-yellow-400">{'}'}</span>]<br/>
@@ -84,10 +84,10 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Insert Data</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Insert a new user</div><br/>
-                <div className="text-blue-400">const</div> userId = <div className="text-blue-400">await</div> db.insert(<span className="text-green-400">'users'</span>, <span className="text-yellow-400">{'{'}</span><br/>
-                &nbsp;&nbsp;name: <span className="text-green-400">'John Doe'</span>,<br/>
-                &nbsp;&nbsp;email: <span className="text-green-400">'john@example.com'</span>,<br/>
+                <div className="text-gray-500">{'// Insert a new user'}</div><br/>
+                <div className="text-blue-400">const</div> userId = <div className="text-blue-400">await</div> db.insert(<span className="text-green-400">&apos;users&apos;</span>, <span className="text-yellow-400">{'{'}</span><br/>
+                &nbsp;&nbsp;name: <span className="text-green-400">&apos;John Doe&apos;</span>,<br/>
+                &nbsp;&nbsp;email: <span className="text-green-400">&apos;john@example.com&apos;</span>,<br/>
                 &nbsp;&nbsp;age: <span className="text-orange-400">30</span><br/>
                 <span className="text-yellow-400">{'}'}</span>);
               </div>
@@ -96,20 +96,20 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Read Data</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Get a specific user</div><br/>
-                <div className="text-blue-400">const</div> user = <div className="text-blue-400">await</div> db.get(<span className="text-green-400">'users'</span>, userId);<br/><br/>
-                <div className="text-gray-500">// Get all users</div><br/>
-                <div className="text-blue-400">const</div> allUsers = <div className="text-blue-400">await</div> db.getAll(<span className="text-green-400">'users'</span>);
+                <div className="text-gray-500">{'// Get a specific user'}</div><br/>
+                <div className="text-blue-400">const</div> user = <div className="text-blue-400">await</div> db.get(<span className="text-green-400">&apos;users&apos;</span>, userId);<br/><br/>
+                <div className="text-gray-500">{'// Get all users'}</div><br/>
+                <div className="text-blue-400">const</div> allUsers = <div className="text-blue-400">await</div> db.getAll(<span className="text-green-400">&apos;users&apos;</span>);
               </div>
             </div>
 
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Update Data</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Update user information</div><br/>
-                <div className="text-blue-400">await</div> db.update(<span className="text-green-400">'users'</span>, userId, <span className="text-yellow-400">{'{'}</span><br/>
-                &nbsp;&nbsp;name: <span className="text-green-400">'Jane Doe'</span>,<br/>
-                &nbsp;&nbsp;email: <span className="text-green-400">'jane@example.com'</span>,<br/>
+                <div className="text-gray-500">{'// Update user information'}</div><br/>
+                <div className="text-blue-400">await</div> db.update(<span className="text-green-400">&apos;users&apos;</span>, userId, <span className="text-yellow-400">{'{'}</span><br/>
+                &nbsp;&nbsp;name: <span className="text-green-400">&apos;Jane Doe&apos;</span>,<br/>
+                &nbsp;&nbsp;email: <span className="text-green-400">&apos;jane@example.com&apos;</span>,<br/>
                 &nbsp;&nbsp;age: <span className="text-orange-400">31</span><br/>
                 <span className="text-yellow-400">{'}'}</span>);
               </div>
@@ -118,8 +118,8 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Delete Data</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Delete a user</div><br/>
-                <div className="text-blue-400">await</div> db.delete(<span className="text-green-400">'users'</span>, userId);
+                <div className="text-gray-500">{'// Delete a user'}</div><br/>
+                <div className="text-blue-400">await</div> db.delete(<span className="text-green-400">&apos;users&apos;</span>, userId);
               </div>
             </div>
           </div>
@@ -136,10 +136,10 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Query with Index</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Find user by email</div><br/>
-                <div className="text-blue-400">const</div> users = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">'users'</span>, <span className="text-yellow-400">{'{'}</span><br/>
-                &nbsp;&nbsp;index: <span className="text-green-400">'email'</span>,<br/>
-                &nbsp;&nbsp;range: IDBKeyRange.only(<span className="text-green-400">'john@example.com'</span>)<br/>
+                <div className="text-gray-500">{'// Find user by email'}</div><br/>
+                <div className="text-blue-400">const</div> users = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">&apos;users&apos;</span>, <span className="text-yellow-400">{'{'}</span><br/>
+                &nbsp;&nbsp;index: <span className="text-green-400">&apos;email&apos;</span>,<br/>
+                &nbsp;&nbsp;range: IDBKeyRange.only(<span className="text-green-400">&apos;john@example.com&apos;</span>)<br/>
                 <span className="text-yellow-400">{'}'}</span>);
               </div>
             </div>
@@ -147,9 +147,9 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Range Queries</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Find users older than 25</div><br/>
-                <div className="text-blue-400">const</div> adults = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">'users'</span>, <span className="text-yellow-400">{'{'}</span><br/>
-                &nbsp;&nbsp;index: <span className="text-green-400">'age'</span>,<br/>
+                <div className="text-gray-500">{'// Find users older than 25'}</div><br/>
+                <div className="text-blue-400">const</div> adults = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">&apos;users&apos;</span>, <span className="text-yellow-400">{'{'}</span><br/>
+                &nbsp;&nbsp;index: <span className="text-green-400">&apos;age&apos;</span>,<br/>
                 &nbsp;&nbsp;range: IDBKeyRange.lowerBound(<span className="text-orange-400">25</span>)<br/>
                 <span className="text-yellow-400">{'}'}</span>);
               </div>
@@ -158,8 +158,8 @@ export default function GettingStarted() {
             <div>
               <h3 className="text-lg font-semibold text-black mb-2">Pagination</h3>
               <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-                <div className="text-gray-500">// Get first 10 users</div><br/>
-                <div className="text-blue-400">const</div> firstPage = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">'users'</span>, <span className="text-yellow-400">{'{'}</span><br/>
+                <div className="text-gray-500">{'// Get first 10 users'}</div><br/>
+                <div className="text-blue-400">const</div> firstPage = <div className="text-blue-400">await</div> db.query(<span className="text-green-400">&apos;users&apos;</span>, <span className="text-yellow-400">{'{'}</span><br/>
                 &nbsp;&nbsp;limit: <span className="text-orange-400">10</span>,<br/>
                 &nbsp;&nbsp;offset: <span className="text-orange-400">0</span><br/>
                 <span className="text-yellow-400">{'}'}</span>);
@@ -175,7 +175,7 @@ export default function GettingStarted() {
             Perform multiple operations atomically with transactions:
           </p>
           <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-            <div className="text-gray-500">// Create user and their profile in one transaction</div><br/>
+            <div className="text-gray-500">{'// Create user and their profile in one transaction'}</div><br/>
             <div className="text-blue-400">await</div> db.transaction([<span className="text-green-400">&apos;users&apos;</span>, <span className="text-green-400">&apos;profiles&apos;</span>], (transaction) =&gt; <span className="text-yellow-400">{'{'}</span><br/>
             &nbsp;&nbsp;<div className="text-blue-400">const</div> userStore = transaction.objectStore(<span className="text-green-400">&apos;users&apos;</span>);<br/>
             &nbsp;&nbsp;<div className="text-blue-400">const</div> profileStore = transaction.objectStore(<span className="text-green-400">&apos;profiles&apos;</span>);<br/><br/>
@@ -198,7 +198,7 @@ export default function GettingStarted() {
             Listen to database events for monitoring and debugging:
           </p>
           <div className="bg-gray-800 text-gray-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
-            <div className="text-gray-500">// Set up event listeners</div><br/>
+            <div className="text-gray-500">{'// Set up event listeners'}</div><br/>
             db.on(<span className="text-green-400">&apos;opened&apos;</span>, () =&gt; console.log(<span className="text-green-400">&apos;Database opened&apos;</span>));<br/>
             db.on(<span className="text-green-400">&apos;closed&apos;</span>, () =&gt; console.log(<span className="text-green-400">&apos;Database closed&apos;</span>));<br/>
             db.on(<span className="text-green-400">&apos;error&apos;</span>, (error) =&gt; console.error(<span className="text-green-400">&apos;Database error:&apos;</span>, error));<br/>

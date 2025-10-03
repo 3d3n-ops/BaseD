@@ -25,11 +25,8 @@ export default function Home() {
 
         {/* Demo Placeholder */}
         <div className="w-full max-w-4xl mb-8">
-          <div className="bg-[#EBD9B6] h-64 rounded-lg flex items-center justify-center">
+          <div className="bg-[#EBD9B6] h-110 rounded-lg flex items-center justify-center">
             <div className="text-center">
-              <div className="bg-gray-300 w-32 h-20 flex items-center justify-center text-gray-600 font-mono rounded mb-4 mx-auto">
-                📹 Demo Video
-              </div>
               <p className="text-sm text-black">Interactive demo coming soon</p>
             </div>
           </div>
