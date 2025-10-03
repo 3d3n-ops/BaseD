@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFFAF0;
+  --foreground: #000000;
+  --tab-light: #EBD9B6;
+  --tab-dark: #B2A896;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-tab-light: var(--tab-light);
+  --color-tab-dark: var(--tab-dark);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
