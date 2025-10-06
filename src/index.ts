@@ -1,6 +1,7 @@
 /**
  * BasedDB - A modern TypeScript wrapper for IndexedDB
  * Provides a clean, type-safe API for client-side database operations
+ * with cloud synchronization capabilities (beta STILL IN DEVELOPMENT--as of 10/6/25)
  */
 
 export interface BasedDBConfig {
@@ -39,6 +40,8 @@ export interface BasedDBEvents {
 }
 
 export type EventListener<T extends keyof BasedDBEvents> = BasedDBEvents[T];
+
+// Sync types are available in beta - see sync/ directory
 
 /**
  * BasedDB - Enhanced IndexedDB wrapper with TypeScript support
@@ -402,6 +405,8 @@ export class BasedDB {
   get dbVersion(): number {
     return this.version;
   }
+
+  // Cloud sync methods are available in beta - see sync/ directory
 
   /**
    * Event listener management

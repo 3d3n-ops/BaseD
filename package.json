@@ -12,6 +12,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "test:sync": "jest --testPathPattern=sync",
+    "test:real-supabase": "jest --testPathPattern=supabase-real-test --env=test",
     "lint": "eslint src/ --ext .ts,.js",
     "lint:fix": "eslint src/ --ext .ts,.js --fix",
     "format": "prettier --write src/",
@@ -30,6 +32,9 @@
   ],
   "author": "Eden <edens.etuk@gmail.com>",
   "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
   "devDependencies": {
     "@types/jest": "^29.0.0",
     "fake-indexeddb": "^5.0.0",

@@ -69,6 +69,19 @@ const allUsers = await db.getAll('users');
 await db.close();
 ```
 
+## Roadmap
+
+### Upcoming Features
+
+- ☁️ **Cloud Synchronization**: Seamless sync with cloud providers (Supabase, Firebase, Convex) - [STILL IN DEVELOPMENT](./SYNC_BETA.md)
+- 🔄 **Offline-First Architecture**: Full functionality when offline with automatic sync when online
+- ⚡ **Real-time Updates**: Live synchronization with cloud databases
+- 🔀 **Conflict Resolution**: Intelligent handling of data conflicts
+- 📱 **Mobile Support**: Enhanced mobile browser compatibility
+- 🔍 **Advanced Querying**: SQL-like query capabilities
+- 📊 **Analytics Dashboard**: Built-in performance monitoring
+- 🛠️ **Developer Tools**: Enhanced debugging and development utilities
+
 ## API Reference
 
 ### Constructor
